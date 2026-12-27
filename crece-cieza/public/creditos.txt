@@ -1,0 +1,17 @@
+Cieza crece
+
+La Cieza que ves al abrir la página sale de datos abiertos. Lo que dibujas es inventado.
+
+Edificios y alturas: Dirección General del Catastro, servicio INSPIRE de edificios. https://www.catastro.hacienda.gob.es
+Relieve: MDT05 © Instituto Geográfico Nacional, CC BY 4.0 scne.es. Suavizado.
+Alturas de edificios y árboles: MDSn 2,5 m, PNOA-LiDAR © Instituto Geográfico Nacional, CC BY 4.0 scne.es.
+Fotografía aérea: PNOA máxima actualidad © Instituto Geográfico Nacional, CC BY 4.0 scne.es. Color modificado.
+Río, calles y nombres: © colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright
+mapa.png es una base de datos derivada de OpenStreetMap y Catastro, y se ofrece bajo la ODbL 1.0.
+
+La especie de cada árbol, las cubiertas de teja y las ventanas son aproximados. El castillo de La Atalaya y la torre
+de la basílica son recreaciones sencillas.
+
+Idea de dibujar una ciudad en el aire: City, de Piers Cowburn. https://typo.toys/city/
+Motor: Three.js, licencia MIT. https://threejs.org
+Tipografía: Alegreya Sans, de Juan Pablo del Peral, SIL Open Font License 1.1.

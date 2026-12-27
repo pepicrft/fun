@@ -1,0 +1,6 @@
+# npm run build
+public/app.js
+public/app.css
+public/fonts/
+# reel/prepare.sh
+reel/build/

@@ -24,11 +24,13 @@ The project uses direct upload and is not connected to Git, so **pushing to this
 From the repository root:
 
 ```sh
-rm -rf dist && mkdir -p dist/santo-cristo dist/cieza dist/semana-santa
+rm -rf dist && mkdir -p dist/santo-cristo dist/crece-cieza dist/cieza dist/semana-santa
 cp index.html dist/
 
-(cd santo-cristo && npm ci && npm run build)
-cp -r santo-cristo/public/. dist/santo-cristo/
+for e in santo-cristo crece-cieza; do
+  (cd $e && npm ci && npm run build)
+  cp -r $e/public/. dist/$e/
+done
 
 for f in cieza/index.html cieza/poster.jpg semana-santa/index.html semana-santa/marcha.wav; do
   curl -fsSL "https://fun.pepicrft.me/${f%index.html}" -o "dist/$f" || echo "FAILED $f"

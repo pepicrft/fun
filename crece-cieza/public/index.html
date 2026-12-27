@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-light="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cieza crece</title>
+<meta name="description" content="La Cieza real en 3D, edificio a edificio. Dibuja sobre el valle, o más allá del borde, y la ciudad crece.">
+<meta name="theme-color" content="#8cc4e2">
+<meta property="og:title" content="Cieza crece">
+<meta property="og:description" content="La Cieza real en 3D. Dibuja y la ciudad crece.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fun.pepicrft.me/crece-cieza/">
+<meta property="og:image" content="https://fun.pepicrft.me/crece-cieza/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 14 16 5l11 9v3H5z' fill='%23c8553a'/><path d='M8 17h16l-3 6-5 6-5-6z' fill='%23d9b27c'/></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Cieza en 3D. Arrastra para dibujar y la ciudad crece donde pasas."></canvas>
+<div id="places" aria-hidden="true"></div>
+<header class="bar">
+	<h1>Cieza crece</h1>
+	<p id="count"></p>
+</header>
+<div class="bar" id="top" role="toolbar" aria-label="Tu ciudad">
+	<button type="button" id="undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></svg></button>
+	<button type="button" id="clear" title="Borrar todo" aria-label="Borrar todo" disabled><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+	<button type="button" id="home" title="Volver al centro" aria-label="Volver al centro"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+	<button type="button" id="names" title="Nombres" aria-label="Nombres" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.300 7-11.500a7 7 0 0 0-14 0C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></button>
+	<button type="button" id="photo" title="Guardar foto" aria-label="Guardar foto"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
+	<button type="button" id="share" class="main">Compartir</button>
+</div>
+<div id="dock">
+	<div class="bar" role="toolbar" aria-label="Qué crece">
+		<button type="button" class="style" data-tool="0" title="Casco viejo (1)"><i style="--c:#d98a5f"></i>Casco viejo</button>
+		<button type="button" class="style" data-tool="1" title="Ensanche (2)"><i style="--c:#e9d3a8"></i>Ensanche</button>
+		<button type="button" class="style" data-tool="2" title="Floración (3)"><i style="--c:#f590b0"></i>Floración</button>
+		<button type="button" class="style" data-tool="3" title="Siyâsa (4)"><i style="--c:#c99a5b"></i>Siyâsa</button>
+	</div>
+	<div class="bar" role="toolbar" aria-label="Pincel y luz">
+		<button type="button" data-tool="-1" title="Borrar (E)" aria-label="Borrar"><svg viewBox="0 0 24 24"><path d="m8 20-4.500-4.500a2 2 0 0 1 0-2.800l9-9a2 2 0 0 1 2.800 0l5 5a2 2 0 0 1 0 2.800L12 20zM20 20H8M8.500 8.500l7 7"/></svg></button>
+		<button type="button" data-tool="look" title="Mover la vista (V o espacio)" aria-label="Mover la vista"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="3.600"/><ellipse cx="12" cy="12" rx="3.600" ry="9"/></svg></button>
+		<label title="Pincel"><span>Pincel</span><input type="range" id="size" min="30" max="250" step="10" value="90"></label>
+		<label title="Altura"><span>Altura</span><input type="range" id="level" min="0" max="15" step="1" value="4"></label>
+		<button type="button" id="shuffle" title="Otro trazado" aria-label="Otro trazado"><svg viewBox="0 0 24 24"><path d="M17 4l3 3-3 3M17 14l3 3-3 3M4 17h3.500c4.500 0 4.500-10 9-10H20M4 7h3.500c1.700 0 2.800 1.500 3.700 3.200M13 14c.9 1.700 2 3 3.500 3H20"/></svg></button>
+		<div id="lights" role="group" aria-label="Luz">
+			<button type="button" data-light-id="dia" title="Día" aria-label="Día"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></button>
+			<button type="button" data-light-id="tarde" title="Atardecer" aria-label="Atardecer"><svg viewBox="0 0 24 24"><path d="M7.500 16a4.500 4.500 0 0 1 9 0M3 16h18M7 20h10M12 5v3M4.500 9.500l2 1.500M19.500 9.500l-2 1.500"/></svg></button>
+			<button type="button" data-light-id="noche" title="Noche" aria-label="Noche"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button>
+		</div>
+	</div>
+</div>
+<a id="credits" href="creditos.txt">Catastro · PNOA © IGN · © OpenStreetMap</a>
+<div id="toast" role="status"></div>
+<div id="load"><p>Levantando Cieza</p><i></i></div>
+<noscript>Esta página necesita JavaScript para mostrar la escena 3D.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
