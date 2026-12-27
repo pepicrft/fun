@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Santo Cristo de Cieza en 3D</title>
+<meta name="description" content="Personaliza en 3D el Santo Cristo del Consuelo de Cieza: cabello, torso, falda bordada, cruz y trono.">
+<meta name="theme-color" content="#1d0a0e">
+<meta property="og:title" content="Santo Cristo de Cieza en 3D">
+<meta property="og:description" content="Elige cabello, torso, falda bordada, cruz y trono, y guarda tu foto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fun.pepicrft.me/santo-cristo/">
+<meta property="og:image" content="https://fun.pepicrft.me/santo-cristo/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%236d0614'/><path d='M14 5h4v6h7v4h-7v12h-4V15H7v-4h7z' fill='%23e0a63a'/></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="Santo Cristo del Consuelo en 3D. Arrastra para girar y pellizca o usa la rueda para acercarte."></canvas>
+<header>
+	<h1>Santo Cristo de Cieza</h1>
+	<div id="actions">
+		<button type="button" id="azar">Al azar</button>
+		<button type="button" id="enlace">Copiar enlace</button>
+		<button type="button" id="foto" class="main">Guardar foto</button>
+	</div>
+</header>
+<section id="panel" aria-label="Personalizar">
+	<div id="presets" role="group" aria-label="Conjuntos"></div>
+	<div id="tabs" role="tablist" aria-label="Partes"></div>
+	<div id="controls" role="tabpanel"></div>
+	<footer>Recreación artística, sin relación con la cofradía. <a href="creditos.txt">Créditos</a></footer>
+</section>
+<div id="toast" role="status"></div>
+<div id="load"><p>Preparando el paso</p><i></i></div>
+<noscript>Esta página necesita JavaScript para mostrar la escena 3D.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

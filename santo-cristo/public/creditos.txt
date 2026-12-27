@@ -1,0 +1,9 @@
+Santo Cristo de Cieza en 3D
+
+Recreación artística del Santísimo Cristo del Consuelo de Cieza. No es un escaneado de la talla
+ni está vinculada a la cofradía.
+
+Malla anatómica: MakeHuman, CC0 1.0. https://github.com/makehumancommunity/makehuman
+Entornos: Poly Haven, CC0 1.0. "Piazza Bologni", "Cobblestone Street Night" y "Small Cathedral". https://polyhaven.com
+Motor: Three.js, licencia MIT. https://threejs.org
+Tipografía: Alegreya y Alegreya Sans, de Juan Pablo del Peral, SIL Open Font License 1.1.
