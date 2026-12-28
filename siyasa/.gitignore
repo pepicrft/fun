@@ -1,0 +1,5 @@
+# npm run build
+public/app.js
+public/app.css
+public/fonts/
+__pycache__/

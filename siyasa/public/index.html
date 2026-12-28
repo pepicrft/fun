@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Siyâsa, 1243</title>
+<meta name="description" content="Viaja a 1243 y recorre en 3D el poblado andalusí de Siyâsa, en Cieza, casa por casa, hasta el castillo.">
+<meta name="theme-color" content="#1d130c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Siyâsa, 1243">
+<meta property="og:description" content="Recorre en 3D el poblado andalusí de Cieza, casa por casa, hasta el castillo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fun.pepicrft.me/siyasa/">
+<meta property="og:image" content="https://fun.pepicrft.me/siyasa/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233a2413'/><path d='M7 27V15a9 9 0 0 1 18 0v12h-5V16a4 4 0 0 0-8 0v11z' fill='%23f0c878'/></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="Siyâsa en 3D. Muévete con las flechas y arrastra para mirar."></canvas>
+<div id="shade" aria-hidden="true"></div>
+
+<canvas id="map" role="button" tabindex="0" aria-label="Mapa. Abre la lista de lugares."></canvas>
+<div id="signs"></div>
+<div id="place" aria-live="polite"><b id="place-name"></b><span id="place-text"></span></div>
+<div id="tools">
+	<button type="button" id="luz" title="Cambiar la hora"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg><span id="luz-name">Mañana</span></button>
+	<button type="button" id="sound" aria-pressed="true" aria-label="Quitar el sonido" title="Sonido"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button>
+	<button type="button" id="about" aria-label="Qué es real y qué es inventado" title="Qué es real"><svg viewBox="0 0 24 24"><path d="M12 11v6M12 7.200v.1"/><circle cx="12" cy="12" r="9"/></svg></button>
+</div>
+<p id="when" aria-hidden="true">1243</p>
+<p id="caption" role="status"></p>
+<div id="actions">
+	<button type="button" id="deed" hidden></button>
+	<button type="button" id="exit" class="soft" hidden>Salir a la calle</button>
+	<button type="button" id="hoy" hidden>Ver la Cieza de hoy</button>
+	<button type="button" id="climb" aria-pressed="false">Subir al castillo</button>
+</div>
+<button type="button" id="jump" aria-label="Saltar" title="Saltar"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg></button>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="fade" aria-hidden="true"></div>
+
+<div id="intro">
+	<p id="year">2026</p>
+	<h1>Siyâsa</h1>
+	<p id="status">El poblado andalusí de Cieza, casa por casa</p>
+	<div id="track"><i id="bar"></i></div>
+	<button type="button" id="enter" disabled>Viajar a 1243</button>
+	<p class="how touch">Pulgar izquierdo para correr, derecho para mirar</p>
+	<p class="how mouse">Flechas o WASD para correr, arrastra para mirar, espacio para saltar, E para hablar y entrar</p>
+</div>
+
+<dialog id="places" aria-labelledby="places-title">
+	<h2 id="places-title">Ir a</h2>
+	<div class="list">
+		<button type="button" data-go="calle">La calle</button>
+		<button type="button" data-go="patio6">El patio de la casa 6</button>
+		<button type="button" data-go="casa5">La casa más grande</button>
+		<button type="button" data-go="casa10">La casa 10</button>
+		<button type="button" data-go="salon">Un salón</button>
+		<button type="button" data-go="cocina">Una cocina</button>
+		<button type="button" data-go="puerta">La puerta del castillo</button>
+		<button type="button" data-go="castillo">La vista del castillo</button>
+		<button type="button" data-go="torre">La torre, por dentro</button>
+		<button type="button" data-go="aljibe">El aljibe del castillo</button>
+	</div>
+	<h3 id="houses-title">Las casas excavadas</h3>
+	<div id="houses" role="group" aria-labelledby="houses-title"></div>
+	<button type="button" data-close>Cerrar</button>
+</dialog>
+<dialog id="info" aria-labelledby="info-title">
+	<h2 id="info-title" tabindex="-1" autofocus>Qué es real y qué es inventado</h2>
+	<p><b>Documentado.</b> Los muros, las puertas y la planta de las 18 casas excavadas salen del plano arqueológico. El uso de las habitaciones y muchos desniveles, de su estudio. El relieve es el actual.</p>
+	<p><b>Reconstruido.</b> El plano conserva muros muy gastados. Para que puedas entrar hemos ensanchado los vanos de menos de 70 centímetros y abierto una puerta en las habitaciones que no la tenían. Tejados, ventanas y arcos siguen la reconstrucción publicada de la casa 10. El castillo, la muralla y el cementerio están donde los sitúa la prospección, muy simplificados. El castillo se ha ajustado unos 20 metros para que quede en la cumbre.</p>
+	<p><b>El castillo por dentro.</b> Los estudios describen dos recintos, muros de casi diez metros, una torre junto a la puerta con saetera y tres ventanas de herradura, un aljibe de tres naves con pasillos y una hilera de huecos para vigas. La posición y las medidas de cada cosa, las dos terrazas, las escaleras, el granero y el cuarto de la guardia son una propuesta.</p>
+	<p><b>Inventado.</b> Las casas de alrededor, las plantas y las rocas de la ladera, los muebles de cada habitación, los puestos, los zócalos pintados de cada pared, las personas, sus ropas, sus conversaciones y los sonidos. En 1243 aquí se hablaba árabe andalusí; aquí hablan español para que los entiendas.</p>
+	<p><b>¿Tanta gente?</b> Se calcula que hubo unas 787 casas y más de 4.000 vecinos. Por eso las calles principales están llenas y los callejones, que solo usaba quien vivía en ellos, tranquilos.</p>
+	<p>Siyâsa quedó abandonada en el siglo XIII, poco después de la conquista castellana. En el Museo de Siyâsa, en Cieza, puedes ver los arcos originales.</p>
+	<p><a href="creditos.txt">Fuentes y créditos</a></p>
+	<button type="button" data-close>Cerrar</button>
+</dialog>
+<noscript>Esta página necesita JavaScript para mostrar la escena 3D.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

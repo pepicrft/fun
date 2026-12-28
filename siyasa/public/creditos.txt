@@ -1,0 +1,31 @@
+Siyâsa, 1243
+
+Una recreación en 3D de la madina andalusí de Siyâsa (Cieza, Murcia). La planta de las casas excavadas es arqueología.
+Lo que se levanta sobre ella es una propuesta, y la vida que la llena es inventada.
+
+ARQUEOLOGÍA
+Planta del barrio de viviendas: J. Navarro y A. Almagro, nº inv. 317_01. Planta y secciones de la casa 10: J. Navarro
+y A. Almagro, nº inv. 317_02 y 317_03. En: Almagro, A. (Dir.), ATARAL, Atlas de Arquitectura Almohade, Real Academia
+de Bellas Artes de San Fernando: https://www.ataral.es (fecha de consulta: 27/12/2026). Uso autorizado para docencia
+e investigación. El uso comercial necesita la autorización de los autores.
+Uso de las habitaciones, desniveles y secciones: Julio Navarro Palazón y Pedro Jiménez Castillo, «Estudio sobre once
+casas andalusíes de Siyâsa», Memorias de Arqueología, Región de Murcia.
+Castillo, muralla, cementerio y extensión del poblado: Julio Navarro Palazón y Pedro Jiménez Castillo, «Algunas
+reflexiones sobre el urbanismo islámico», Artigrama 22, figura 5.
+Interior del castillo, aljibe y número de casas y vecinos: Región de Murcia Digital, «Siyâsa: La alcazaba» e «Historia».
+https://www.regmurcia.com
+No se reproduce ninguna fotografía ni dibujo de estas obras.
+
+TERRITORIO
+Relieve: MDT05 © Instituto Geográfico Nacional, CC BY 4.0 scne.es. Modificado.
+Río: © colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright
+La Cieza de hoy: edificios de la Dirección General del Catastro; alturas de MDSn 2,5 m, PNOA-LiDAR © Instituto
+Geográfico Nacional; fotografía aérea PNOA máxima actualidad © Instituto Geográfico Nacional, CC BY 4.0 scne.es.
+Color y geometría modificados.
+
+IMÁGENES, CUERPOS Y SONIDO
+Texturas y cielos: Poly Haven, CC0. https://polyhaven.com
+Cuerpos y piel: MakeHuman, CC0. http://www.makehumancommunity.org
+Música, efectos y voz: generados con ElevenLabs. https://elevenlabs.io
+Motor: Three.js, licencia MIT. https://threejs.org
+Tipografía: Alegreya y Alegreya Sans, de Juan Pablo del Peral, SIL Open Font License 1.1.

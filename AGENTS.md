@@ -24,10 +24,10 @@ The project uses direct upload and is not connected to Git, so **pushing to this
 From the repository root:
 
 ```sh
-rm -rf dist && mkdir -p dist/santo-cristo dist/crece-cieza dist/cieza dist/semana-santa
+rm -rf dist && mkdir -p dist/santo-cristo dist/crece-cieza dist/siyasa dist/cieza dist/semana-santa
 cp index.html dist/
 
-for e in santo-cristo crece-cieza; do
+for e in santo-cristo crece-cieza siyasa; do
   (cd $e && npm ci && npm run build)
   cp -r $e/public/. dist/$e/
 done

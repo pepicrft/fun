@@ -1,0 +1,43 @@
+{
+	"voces": {
+		"yusuf": "Yusuf, el arriero", "ibrahim": "Ibrahim, el alfarero", "hasan": "Hasan, el guardia", "musa": "El abuelo Musa", "gaspar": "Umar, el molinero",
+		"maryam": "Maryam, la tejedora", "fatima": "Fátima, la vecina", "zaynab": "Zaynab, la aguadora", "abuela": "La abuela Aixa", "nino": "Tú"
+	},
+	"corros": {
+		"agua": { "con": ["zaynab", "fatima"], "l": [["zaynab", "Tres viajes al río llevo hoy, y el sol aún no ha pasado la torre."], ["fatima", "Pues deja un cántaro en mi patio y descansa. Tengo pan caliente."], ["zaynab", "Si me siento, Fátima, ya no me levanta nadie."], ["fatima", "Entonces te lo llevas en la mano, mujer."]] },
+		"tregua": { "con": ["yusuf", "ibrahim"], "l": [["yusuf", "Vengo de Murcia. Dicen que el emir ha pactado con el rey de Castilla."], ["ibrahim", "¿Y eso es bueno o malo?"], ["yusuf", "Por ahora, los caminos están tranquilos. Y yo vendo más esparto."], ["ibrahim", "Mientras no suban los impuestos, que pacten lo que quieran."]] },
+		"boda": { "con": ["maryam", "fatima"], "l": [["maryam", "La boda es dentro de nueve días y la manta va por la mitad."], ["fatima", "¿Y la novia, está contenta?"], ["maryam", "Más que la madre, que ya cuenta los higos que se van a comer."], ["fatima", "Yo llevo dos cestos. Pero que no lo sepa mi marido."]] },
+		"molino": { "con": ["gaspar", "ibrahim"], "l": [["gaspar", "Esta piedra ya no muerde. Hay que picarla otra vez."], ["ibrahim", "Eso me dijiste el mes pasado, Umar."], ["gaspar", "Y el mes pasado tenía razón."], ["ibrahim", "Tráemela esta tarde y me pagas en harina."]] },
+		"tejado": { "con": ["musa", "yusuf"], "l": [["musa", "Mira esas nubes sobre Ricote. Mañana llueve."], ["yusuf", "Eso dijo ayer, abuelo, y nos achicharramos."], ["musa", "Ayer eran otras nubes. Sube al tejado y mueve las tejas rotas."], ["yusuf", "Subo, subo. Pero usted me sujeta la escalera."]] },
+		"acequia": { "con": ["ibrahim", "hasan"], "l": [["ibrahim", "Anoche alguien abrió la acequia antes de su turno."], ["hasan", "Desde el castillo vi una luz junto al río."], ["ibrahim", "¿Y no viste la cara?"], ["hasan", "Desde allí arriba, vecino, todos parecéis hormigas."]] },
+		"cocina": { "con": ["abuela", "maryam"], "l": [["abuela", "A esas lentejas les falta comino."], ["maryam", "Llevan comino, madre. Lo que falta es paciencia."], ["abuela", "Y un poco de cilantro. Hazme caso, que llevo sesenta años guisando."], ["maryam", "Voy al patio a por él."]] },
+		"asno": { "con": ["yusuf", "gaspar"], "l": [["gaspar", "Aparta ese burro, que no pasa ni un gato."], ["yusuf", "Díselo tú. A mí hoy no me escucha."], ["gaspar", "Cargas al animal como si fuera una casa."], ["yusuf", "Es esparto, Umar. Abulta mucho y pesa poco."]] }
+	},
+	"charlas": {
+		"maryam": [[["nino", "¿Qué estás haciendo, Maryam?"], ["maryam", "Una manta de lana. Este rojo sale de una raíz, la rubia. Toca, toca, pero con las manos limpias."]], [["nino", "¿Cuánto tardas en hacer una?"], ["maryam", "Media luna, si nadie me pregunta cuánto tardo."]]],
+		"abuela": [[["nino", "¡Qué bien huele, abuela!"], ["abuela", "Lentejas con comino y un poco de cordero. Ve a lavarte, y luego hablamos."]], [["nino", "¿Puedo coger pan?"], ["abuela", "Uno. Y el otro, el que ya escondes en la manga, se lo llevas a tu primo."]]],
+		"musa": [[["nino", "¿Qué hace, abuelo?"], ["musa", "Trenzo esparto. Con esto se hacen cestos, sogas, alpargatas. Si sabes trenzar, nunca pasarás hambre."]], [["nino", "¿Siempre has vivido aquí?"], ["musa", "Siempre. Mi padre levantó esa pared, y el suyo la de al lado. Cada casa se apoya en la otra, como nosotros."]]],
+		"gaspar": [[["nino", "¿Te ayudo con el molino?"], ["gaspar", "¿Tú? Bueno. Echa el grano por el agujero, poco a poco. Y no soples, que me pones blanco."]]],
+		"yusuf": [[["nino", "¿De dónde vienes, Yusuf?"], ["yusuf", "Del valle. He bajado esparto y he subido sal y noticias. La sal pesa menos."]]],
+		"ibrahim": [[["nino", "¿Por qué la entrada de las casas hace una esquina?"], ["ibrahim", "Para que quien pase por la calle no vea el patio. Lo de dentro es de la familia."]]],
+		"zaynab": [[["nino", "¿No se te cae el cántaro?"], ["zaynab", "Si no miras al suelo, no. El agua también tiene miedo, y tú tienes que darle confianza."]]],
+		"fatima": [[["nino", "¿Has visto a mis primos?"], ["fatima", "Corriendo detrás de una gallina, calle abajo. Diles que la gallina es mía."]]],
+		"hasan": [[["nino", "¿Qué vigilas desde aquí?"], ["hasan", "El camino, el río y el humo. Si un día ves humo donde no hay casas, corre y avisa."]]]
+	},
+	"saludos": {
+		"yusuf": "¡Cuidado, chico, que paso!", "ibrahim": "La paz sea contigo, muchacho.", "hasan": "¿Otra vez tú por aquí?", "musa": "Despacio, hijo, despacio.", "gaspar": "¡No corras por la calle!",
+		"maryam": "Entra, entra, no te quedes en la puerta.", "fatima": "¡Buenos días, cariño!", "zaynab": "¡Paso, que voy cargada!", "abuela": "Ven aquí que te vea."
+	},
+	"choques": {
+		"yusuf": ["¡Eh! ¡Mira por dónde vas!", "¡Que me tiras la carga!", "¡Buena la has hecho!"],
+		"ibrahim": ["¡Cuidado, chico, que me rompes el barro!", "¡Los ojos, delante!", "¡Una mañana entera de torno!"],
+		"hasan": ["¡Alto ahí! ¿Adónde vas tan deprisa?", "Una más, y te subo a la torre.", "¿Qué ha sido ese ruido?"],
+		"musa": ["¡Ay, mi espalda!", "Con calma, hijo, que soy viejo.", "Barro era... y barro es."],
+		"gaspar": ["¡Que me tiras el pan!", "¡Ojo, muchacho!", "¡Eso se paga, chico!"],
+		"maryam": ["¡Ay! Ten cuidado, niño.", "¿Te has hecho daño?", "¡Pero bueno! ¿Quién ha roto eso?"],
+		"fatima": ["¡Huy! ¡Casi me tiras!", "Siempre corriendo, este niño.", "¡Mi cántaro!"],
+		"zaynab": ["¡El cántaro, que se cae!", "¡Aparta, que me mojas!", "¡Otro cántaro roto!"],
+		"abuela": ["¡Ay, hijo mío, qué susto!", "Anda, anda, pide perdón.", "¡Qué manos, hijo, qué manos!"],
+		"nino": ["¡Perdón!", "¡Huy, lo siento!", "¡Yo no he sido!"]
+	}
+}
